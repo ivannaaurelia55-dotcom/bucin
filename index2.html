@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jar of Love Notes untuk Ivanna Aurelia 💕</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ffeef8, #fff0f5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+        /* Login Page */
+        #login-page {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+            text-align: center;
+            max-width: 400px;
+        }
+        #login-page h1 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 3px solid #ffb6c1;
+            border-radius: 15px;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            margin-top: 20px;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        .error {
+            color: #ff1493;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        /* Jar Page */
+        #jar-page {
+            display: none;
+            text-align: center;
+        }
+        .jar-container {
+            position: relative;
+            display: inline-block;
+        }
+        .jar {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.3);
+            border: 12px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 150px 150px / 0 0 100px 100px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .jar::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 25px;
+            right: 25px;
+            height: 80px;
+            background: #ddd;
+            border-radius: 50%;
+            box-shadow: inset 0 -15px 20px rgba(0,0,0,0.1);
+        }
+        .jar::after {
+            content: 'For Ivanna Aurelia 💖';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            font-size: 26px;
+            color: #ff69b4;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .click-area {
+            position: absolute;
+            top: -80px;
+            left: 0;
+            width: 300px;
+            height: 100px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .note {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            background: #fffacd;
+            border: 4px solid #ffb6c1;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 15px;
+            color: #ff1493;
+            bottom: 40px;
+            line-height: 1.4;
+        }
+        .note:nth-child(1) { left: 40px; transform: rotate(-20deg); }
+        .note:nth-child(2) { left: 110px; transform: rotate(10deg); }
+        .note:nth-child(3) { left: 180px; transform: rotate(-15deg); }
+
+        .floating {
+            position: absolute;
+            bottom: -100px;
+            font-size: 40px;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+        }
+        .floating.note-float {
+            width: 50px;
+            height: 60px;
+            background: #fffacd;
+            border: 3px solid #ffb6c1;
+            border-radius: 10px;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff1493;
+        }
+        .floating.love-you {
+            font-size: 50px;
+            font-weight: bold;
+            color: #ff1493;
+            text-shadow: 0 0 10px #ff69b4;
+        }
+        @keyframes floatUp {
+            0% { bottom: 50px; opacity: 1; }
+            100% { bottom: 120vh; opacity: 0; transform: translateX(var(--drift)) rotate(var(--rotate)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login -->
+    <div id="login-page">
+        <h1>Welcome, My Love 💕</h1>
+        <p>Masukan nama dan password untuk membuka Jar of Love Notes-mu</p>
+        <input type="text" id="username" placeholder="Nama kamu">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkLogin()">Buka Toples Cinta</button>
+        <p class="error" id="error-msg"></p>
+    </div>
+
+    <!-- Jar -->
+    <div id="jar-page">
+        <div class="jar-container">
+            <div class="jar">
+                <div class="click-area" onclick="showLoveYou()"></div>
+                <div class="note">I Love You<br>Ivanna ❤️</div>
+                <div class="note">You're My<br>Everything 💖</div>
+                <div class="note">Forever<br>Together 💕</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const namaBenar = "Imanuel";  // ← Nama baru
+        const passBenar = "sayang ku ivanna";  // Password tetap
+
+        function checkLogin() {
+            const nama = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('error-msg');
+            if (nama === namaBenar && pass === passBenar) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('jar-page').style.display = 'block';
+                mulaiAnimasi();
+                error.textContent = "";
+            } else {
+                error.textContent = "Nama atau password salah 🥺 Coba lagi ya...";
+            }
+        }
+
+        document.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                checkLogin();
+            }
+        });
+
+        function mulaiAnimasi() {
+            const jar = document.querySelector('.jar');
+            const simbol = ['❤️', '💕', '💖', '💘', '💋', '🌹', 'Ivanna', 'Love You', 'Miss You', 'Forever'];
+
+            function buatHati() {
+                const hati = document.createElement('div');
+                hati.classList.add('floating');
+                const random = simbol[Math.floor(Math.random() * simbol.length)];
+
+                if (Math.random() > 0.6) {
+                    hati.classList.add('note-float');
+                    hati.innerText = random;
+                } else {
+                    hati.innerText = random;
+                }
+
+                hati.style.left = Math.random() * 260 + 20 + 'px';
+                hati.style.animationDuration = Math.random() * 6 + 8 + 's';
+                hati.style.setProperty('--drift', (Math.random() - 0.5) * 300 + 'px');
+                hati.style.setProperty('--rotate', Math.random() * 720 + 'deg');
+
+                jar.appendChild(hati);
+                setTimeout(() => hati.remove(), 16000);
+            }
+
+            setInterval(buatHati, 600);
+        }
+
+        function showLoveYou() {
+            const jar = document.querySelector('.jar');
+            const love = document.createElement('div');
+            love.classList.add('floating', 'love-you');
+            love.innerText = 'LOVE YOU';
+
+            love.style.left = Math.random() * 260 + 20 + 'px';
+            love.style.animationDuration = Math.random() * 4 + 6 + 's';
+            love.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+            love.style.setProperty('--rotate', Math.random() * 360 + 'deg');
+
+            jar.appendChild(love);
+            setTimeout(() => love.remove(), 12000);
+        }
+    </script>
+</body>
+</html>
